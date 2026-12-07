@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Key EQ: EQ Eight settings by key and scale</title>
+<meta name="description" content="Pick a key and scale and get EQ Eight band settings for every track in a techno mix, in Hz.">
+<meta name="theme-color" content="#181d24">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;800;900&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <h1 class="keyname" id="keyname" aria-live="polite"><span id="kn-root">F</span><span id="kn-scale">minor</span></h1>
+    <div class="tempo">
+      <label for="bpm">BPM</label>
+      <div class="bpm-row">
+        <button class="step" data-d="-1" aria-label="Down one BPM">−</button>
+        <input id="bpm" type="number" inputmode="numeric" min="60" max="200" step="1" value="132">
+        <button class="step" data-d="1" aria-label="Up one BPM">+</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap pickers">
+    <div class="roots" id="roots" role="group" aria-label="Root note"></div>
+    <div class="scales-row">
+      <label for="scale" class="sr">Scale</label>
+      <div class="scales" id="scales" role="group" aria-label="Scale"></div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="wrap eq-section" aria-labelledby="eq-h">
+    <div class="tracks" id="tracks" role="tablist" aria-label="Track"></div>
+    <figure class="eq" id="eqfig">
+      <svg id="eq" role="img" aria-labelledby="eq-h"></svg>
+      <div class="probe" id="probe" hidden></div>
+    </figure>
+    <div class="eq-foot">
+      <h2 id="eq-h" class="eq-title"><span id="trackname">Kick</span> in EQ Eight</h2>
+      <div class="eq-opts">
+        <span class="opt-l">Kick on the</span>
+        <div class="seg" id="kseg"><button data-k="root">Root</button><button data-k="fifth">Fifth</button></div>
+        <span class="opt-l">Octaves</span>
+        <div class="seg" id="oseg"><button data-o="live" title="Ableton naming, C3 is middle C">Live</button><button data-o="sci" title="Scientific naming, C4 is middle C">Scientific</button></div>
+      </div>
+    </div>
+
+    <div class="bands-wrap">
+      <table class="bands" id="bands">
+        <thead><tr><th class="c-n">Band</th><th>Filter type</th><th class="r">Freq</th><th class="r">Gain</th><th class="r">Q</th><th class="c-note">Note</th><th class="c-why">Why</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <div class="actions">
+        <button class="btn" id="copy-track">Copy these settings</button>
+        <button class="btn ghost" id="copy-all">Copy every track</button>
+        <span class="toast" id="toast" role="status"></span>
+      </div>
+      <textarea id="fallback" readonly hidden aria-label="Settings as text"></textarea>
+    </div>
+  </section>
+
+  <section class="wrap low" aria-labelledby="low-h">
+    <h2 id="low-h">Low end in this key</h2>
+    <div class="readouts" id="readouts"></div>
+    <div class="wheel-and-clash">
+      <figure class="wheel"><svg id="wheel" viewBox="-130 -130 260 260" role="img" aria-label="Scale wheel"></svg></figure>
+      <div>
+        <h3>Frequencies to keep sustained bass off</h3>
+        <div class="scroll"><table class="plain" id="clash"><thead><tr><th>Note</th><th>Why it clashes</th><th class="r" id="clash-o1">Oct</th><th class="r" id="clash-o2">Oct</th></tr></thead><tbody></tbody></table></div>
+        <p class="note">Out-of-scale notes in the low end, plus the semitones either side of the kick. Hatched in the display above.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap map" aria-labelledby="map-h">
+    <h2 id="map-h">Where each track sits</h2>
+    <p class="lede">Every track's high-pass to low-pass, on the same log scale as EQ Eight. Tap a row to open that track.</p>
+    <div class="slots" id="slots"></div>
+  </section>
+
+  <section class="wrap timing" aria-labelledby="time-h">
+    <h2 id="time-h">Timing at <span id="bpmt">132</span> BPM</h2>
+    <div class="time-grid" id="time"></div>
+  </section>
+</main>
+
+<footer class="wrap foot">
+  <p>Starting points, not rules. Only the kick, sub, bass and tonal bells follow the key; cuts and roll-offs follow each track's job. Sweep each band by ear.</p>
+  <p>Filter types follow EQ Eight's chooser in Live 12, top to bottom. Leave Adaptive Q off so the Q values here match what you hear. The curve is drawn at 48 kHz.</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
